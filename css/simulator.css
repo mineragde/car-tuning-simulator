@@ -1,0 +1,211 @@
+/* Car Preview Section */
+.car-preview-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ecf0f1 100%);
+    padding: 40px !important;
+    text-align: center;
+}
+
+.car-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Car Visual */
+.car {
+    position: relative;
+    width: 300px;
+    height: 150px;
+    margin: 30px auto;
+    animation: carHover 3s ease-in-out infinite;
+}
+
+@keyframes carHover {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.car-body {
+    position: absolute;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(180deg, var(--primary-color) 0%, #2980b9 100%);
+    border-radius: 50px 50px 20px 20px;
+    bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.car-window {
+    position: absolute;
+    width: 120px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
+    top: 15px;
+    left: 60px;
+    box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.5);
+}
+
+.car-wheel {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle at 30% 30%, #555, #000);
+    border-radius: 50%;
+    bottom: 30px;
+    box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.3);
+    animation: wheelSpin 1s linear infinite;
+}
+
+.car-wheel:first-of-type {
+    left: 30px;
+}
+
+.car-wheel:last-of-type {
+    right: 30px;
+}
+
+@keyframes wheelSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Car Info */
+.car-info {
+    text-align: center;
+}
+
+.car-name-input {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px 15px;
+    color: var(--text-color);
+    background: white;
+    max-width: 400px;
+    transition: all 0.3s ease;
+}
+
+.car-name-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: slideIn 0.5s ease-out;
+}
+
+section:nth-child(n) {
+    animation-delay: calc(0.1s * var(--index, 0));
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Pulse Animation for Updates */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.metric-card.updated {
+    animation: pulse 0.6s ease-in-out;
+}
+
+/* Responsive Car Preview */
+@media (max-width: 768px) {
+    .car {
+        width: 250px;
+        height: 120px;
+    }
+
+    .car-name-input {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .car-preview-section {
+        padding: 25px 15px !important;
+    }
+
+    .car {
+        width: 200px;
+        height: 100px;
+    }
+
+    .car-body {
+        height: 65px;
+    }
+
+    .car-window {
+        width: 100px;
+        height: 50px;
+    }
+
+    .car-wheel {
+        width: 50px;
+        height: 50px;
+    }
+
+    .car-name-input {
+        font-size: 1.2rem;
+        padding: 8px 12px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .car-preview-section {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+
+    .car-name-input {
+        background: #2c3e50;
+        color: white;
+        border-color: #555;
+    }
+}

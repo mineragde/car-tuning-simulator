@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Tuning Simulator - Interactive Performance Tuner</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/simulator.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏎️ Car Tuning Simulator</h1>
+                <p class="subtitle">Build, tune, and learn about cars</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Car Preview Section -->
+            <section class="car-preview-section">
+                <div class="car-preview">
+                    <div class="car" id="carPreview">
+                        <div class="car-body"></div>
+                        <div class="car-window"></div>
+                        <div class="car-wheel"></div>
+                        <div class="car-wheel"></div>
+                    </div>
+                    <div class="car-info">
+                        <input type="text" id="carName" class="car-name-input" placeholder="Enter car name" value="My Car">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Controls Section -->
+            <section class="controls-section">
+                <!-- Appearance Controls -->
+                <div class="control-group">
+                    <h3>🎨 Appearance</h3>
+                    <div class="control-item">
+                        <label for="carColor">Car Color:</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="carColor" class="color-picker" value="#e74c3c">
+                            <span id="colorValue">#e74c3c</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Engine Controls -->
+                <div class="control-group">
+                    <h3>⚙️ Engine</h3>
+                    <div class="control-item">
+                        <label for="power">Power (HP):</label>
+                        <input type="range" id="power" min="100" max="1000" value="150" class="slider">
+                        <span class="value-display" id="powerValue">150</span>
+                    </div>
+                    <div class="control-item">
+                        <label for="torque">Torque (Nm):</label>
+                        <input type="range" id="torque" min="100" max="800" value="200" class="slider">
+                        <span class="value-display" id="torqueValue">200</span>
+                    </div>
+                    <div class="control-item">
+                        <label for="cylinders">Cylinders:</label>
+                        <select id="cylinders" class="dropdown">
+                            <option value="4">4-Cylinder</option>
+                            <option value="6">6-Cylinder</option>
+                            <option value="8">8-Cylinder</option>
+                            <option value="12">12-Cylinder</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Transmission Controls -->
+                <div class="control-group">
+                    <h3>🔄 Transmission</h3>
+                    <div class="control-item">
+                        <label for="transmission">Type:</label>
+                        <select id="transmission" class="dropdown">
+                            <option value="manual">Manual</option>
+                            <option value="automatic" selected>Automatic</option>
+                            <option value="cvt">CVT</option>
+                        </select>
+                    </div>
+                    <div class="control-item">
+                        <label for="gearRatio">Gear Ratio:</label>
+                        <input type="range" id="gearRatio" min="2.5" max="4.5" step="0.1" value="3.5" class="slider">
+                        <span class="value-display" id="gearRatioValue">3.5</span>
+                    </div>
+                </div>
+
+                <!-- Suspension Controls -->
+                <div class="control-group">
+                    <h3>🏎️ Suspension & Handling</h3>
+                    <div class="control-item">
+                        <label for="suspension">Stiffness:</label>
+                        <input type="range" id="suspension" min="1" max="10" value="5" class="slider">
+                        <span class="value-display" id="suspensionValue">5</span>
+                    </div>
+                    <div class="control-item">
+                        <label for="groundClearance">Ground Clearance (cm):</label>
+                        <input type="range" id="groundClearance" min="10" max="25" value="15" class="slider">
+                        <span class="value-display" id="groundClearanceValue">15</span>
+                    </div>
+                </div>
+
+                <!-- Aerodynamics Controls -->
+                <div class="control-group">
+                    <h3>💨 Aerodynamics</h3>
+                    <div class="control-item">
+                        <label for="spoiler">Spoiler Size:</label>
+                        <input type="range" id="spoiler" min="0" max="10" value="3" class="slider">
+                        <span class="value-display" id="spoilerValue">3</span>
+                    </div>
+                    <div class="control-item">
+                        <label for="dragCoefficient">Drag Coefficient:</label>
+                        <input type="range" id="dragCoefficient" min="0.20" max="0.50" step="0.01" value="0.30" class="slider">
+                        <span class="value-display" id="dragCoefficientValue">0.30</span>
+                    </div>
+                </div>
+
+                <!-- Tires & Weight Controls -->
+                <div class="control-group">
+                    <h3>🛞 Tires & Weight</h3>
+                    <div class="control-item">
+                        <label for="tireSize">Tire Size (inches):</label>
+                        <select id="tireSize" class="dropdown">
+                            <option value="16">16"</option>
+                            <option value="17" selected>17"</option>
+                            <option value="18">18"</option>
+                            <option value="19">19"</option>
+                            <option value="20">20"</option>
+                        </select>
+                    </div>
+                    <div class="control-item">
+                        <label for="tireGrip">Tire Grip:</label>
+                        <input type="range" id="tireGrip" min="0.7" max="1.2" step="0.05" value="0.9" class="slider">
+                        <span class="value-display" id="tireGripValue">0.9</span>
+                    </div>
+                    <div class="control-item">
+                        <label for="weight">Weight (kg):</label>
+                        <input type="range" id="weight" min="800" max="2000" step="50" value="1200" class="slider">
+                        <span class="value-display" id="weightValue">1200</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Performance Metrics Section -->
+            <section class="metrics-section">
+                <h2>📊 Performance Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Top Speed</div>
+                        <div class="metric-value" id="topSpeed">180</div>
+                        <div class="metric-unit">km/h</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">0-100 km/h</div>
+                        <div class="metric-value" id="acceleration">8.5</div>
+                        <div class="metric-unit">seconds</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Power/Weight</div>
+                        <div class="metric-value" id="powerToWeight">0.13</div>
+                        <div class="metric-unit">hp/kg</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Handling</div>
+                        <div class="metric-value" id="handling">6.5</div>
+                        <div class="metric-unit">/ 10</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Efficiency</div>
+                        <div class="metric-value" id="efficiency">7.2</div>
+                        <div class="metric-unit">/ 10</div>
+                    </div>
+                    <div class="metric-card overall-rating">
+                        <div class="metric-label">Overall Rating</div>
+                        <div class="metric-value" id="overallRating">6.8</div>
+                        <div class="metric-unit">/ 10</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="actions-section">
+                <button id="resetBtn" class="btn btn-secondary">🔄 Reset</button>
+                <button id="shareBtn" class="btn btn-primary">📤 Share Configuration</button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Car Tuning Simulator. Learn about cars, physics, and performance tuning.</p>
+            <p><a href="CONTRIBUTING.md">Contributing</a> | <a href="#">GitHub</a></p>
+        </footer>
+    </div>
+
+    <script src="js/physics.js"></script>
+    <script src="js/simulator.js"></script>
+</body>
+</html>
